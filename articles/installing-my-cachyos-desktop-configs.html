@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing My CachyOS Desktop Configs — Joshua Omamalin</title>
+<meta name="description" content="How to install, adapt, and understand the limits of my personal CachyOS and Hyprland desktop configs.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../touch-icon.png">
+<link rel="stylesheet" href="../css/common.min.9ec15a660d997d0b6fd62d9c77e665c2abbf5c6bcadc1af17a2eb308a546ca8c.css">
+<link rel="stylesheet" href="../css/content.min.57d898a4ad93e80d72ac39ad82fda7fa57a2b0c03f6308028670a78f7bf733b8.css">
+<link rel="stylesheet" href="../css/index.css">
+</head>
+<body class="index">
+<div id="wrapper">
+  <main id="main" class="listing">
+    <header class="topbar">
+      <a class="slide brand" href="../">Joshua Omamalin</a>
+      <span class="line" aria-hidden="true"></span>
+      <nav aria-label="Sections"><a class="slide" href="../cv/">CV</a><a class="slide" href="../publications/">Publications</a><a class="slide" href="../articles/" aria-current="page">Rants</a><a class="slide" href="../projects/">Side Projects</a></nav>
+    </header>
+    <h1>Installing My CachyOS Desktop Configs</h1>
+    <p class="dir-foot">Published 2026-11-05 &middot; 5 min read</p>
+    <hr>
+    <article class="content">
+      <p>These are the configs I use on my CachyOS laptop with Hyprland. The repository is a personal setup, not an installer or a maintained dotfiles distribution. This page explains how to try it, what it changes, and what not to expect from it.</p>
+
+      <h2>Before you install</h2>
+      <p>The configs are built around a Wayland desktop with <a href="https://hypr.land/" target="_blank" rel="noopener">Hyprland</a>, <a href="https://github.com/Alexays/Waybar" target="_blank" rel="noopener">Waybar</a>, and <a href="https://github.com/davatorium/rofi" target="_blank" rel="noopener">Rofi</a>. They also use tools including SwayNC, Kitty, Yazi, PipeWire, and EasyEffects, along with custom scripts. Install the packages you want from the <a href="https://github.com/vuieee/desktop-setup#included" target="_blank" rel="noopener">repository's included-apps list</a> using your distribution's package manager; the configs do not install those dependencies for you.</p>
+      <p>The repository is currently on halt. Its README warns that some menus and scripts are unfinished or may break, and I only test the setup on my own machine. It is not designed for every computer, and I do not provide support or promise that it will work unchanged on yours.</p>
+
+      <h2>Try the configs</h2>
+      <ol>
+        <li>Read the <a href="https://github.com/vuieee/desktop-setup#readme" target="_blank" rel="noopener">repository README</a> and inspect the files you plan to use. Check the dependencies and make sure you are comfortable with the scripts.</li>
+        <li>Clone the repository and enter its directory:</li>
+      </ol>
+      <pre><code>git clone https://github.com/vuieee/desktop-setup.git
+cd desktop-setup</code></pre>
+      <ol start="3">
+        <li>Back up the destinations, then copy the config, application-entry, and wallpaper files. Existing files with the same names can be overwritten by this step; keep the backups until you have checked the result.</li>
+      </ol>
+      <pre><code>set -e
+stamp=$(date +%F-%H%M%S)
+for path in .config .local/share/applications Pictures/Wallpapers; do
+  if [ -e "$HOME/$path" ]; then
+    cp -a "$HOME/$path" "$HOME/$path.backup-$stamp"
+  fi
+done
+
+mkdir -p "$HOME/.config" "$HOME/.local/share/applications" "$HOME/Pictures/Wallpapers"
+cp -a .config/. "$HOME/.config/"
+cp -a .local/share/applications/. "$HOME/.local/share/applications/"
+cp -a Pictures/Wallpapers/. "$HOME/Pictures/Wallpapers/"</code></pre>
+      <ol start="4">
+        <li>Log into Hyprland and reload it with <code>hyprctl reload</code>, or log out and back in. If anything is missing or behaves unexpectedly, check the installed dependencies and the repository's known-issues notes first.</li>
+      </ol>
+      <p>You do not have to copy everything. For a safer first try, pick the specific app configs or scripts you want and merge them with your existing setup instead of copying whole directories. The commands above follow the repository's quick-install approach, so review them and the files before running them.</p>
+
+      <h2>What the performance numbers do (and don't) mean</h2>
+      <p>My configs are mainly about how the desktop looks and works: keyboard-driven menus, a compact Waybar, custom overlays, and a few power and game scripts. I have not published controlled before-and-after benchmarks for them, so I cannot claim they increase frame rates or make applications faster.</p>
+      <p>There is a separate, documented performance claim for CachyOS's optimized packages. CachyOS says its x86-64-v3 packages can provide a 5% to 20% uplift compared with generic x86-64 packages. The graph below turns that stated range into a relative index: generic x86-64 is set to 100, so the documented x86-64-v3 range is 105–120. This is a package-level estimate across workloads, not a result measured on my laptop and not a gain caused by my desktop configs.</p>
+      <figure>
+        <svg viewBox="0 0 720 230" role="img" aria-labelledby="perf-chart-title perf-chart-desc">
+          <title id="perf-chart-title">Documented x86-64-v3 performance range</title>
+          <desc id="perf-chart-desc">A relative performance index with generic x86-64 set to 100 and the CachyOS-documented x86-64-v3 range spanning 105 to 120.</desc>
+          <text x="190" y="28" fill="currentColor" font-size="16">Relative performance index (generic x86-64 = 100)</text>
+          <text x="20" y="93" fill="currentColor" font-size="15">Generic</text>
+          <text x="20" y="153" fill="currentColor" font-size="15">x86-64-v3</text>
+          <rect x="190" y="67" width="360" height="32" fill="var(--fg3)"></rect>
+          <rect x="568" y="127" width="54" height="32" fill="var(--blue)"></rect>
+          <text x="555" y="91" fill="currentColor" font-size="14">100</text>
+          <text x="568" y="120" fill="currentColor" font-size="14">105</text>
+          <text x="622" y="120" fill="currentColor" font-size="14">120</text>
+          <line x1="190" y1="183" x2="640" y2="183" stroke="currentColor" stroke-width="1"></line>
+          <g fill="currentColor" font-size="13" text-anchor="middle">
+            <line x1="190" y1="178" x2="190" y2="188" stroke="currentColor"></line><text x="190" y="208">0</text>
+            <line x1="280" y1="178" x2="280" y2="188" stroke="currentColor"></line><text x="280" y="208">25</text>
+            <line x1="370" y1="178" x2="370" y2="188" stroke="currentColor"></line><text x="370" y="208">50</text>
+            <line x1="460" y1="178" x2="460" y2="188" stroke="currentColor"></line><text x="460" y="208">75</text>
+            <line x1="550" y1="178" x2="550" y2="188" stroke="currentColor"></line><text x="550" y="208">100</text>
+            <line x1="640" y1="178" x2="640" y2="188" stroke="currentColor"></line><text x="640" y="208">125</text>
+          </g>
+        </svg>
+        <figcaption>Index derived from the range stated in the <a href="https://wiki.cachyos.org/features/optimized_repos/" target="_blank" rel="noopener">CachyOS optimized repositories documentation</a>. It is not a benchmark of my setup. For independent benchmark context, see <a href="https://www.phoronix.com/review/cachyos-x86-64-v3-v4" target="_blank" rel="noopener">Phoronix's x86-64-v3/v4 comparison</a>.</figcaption>
+      </figure>
+      <p>Performance depends on the CPU and the workload; that percentage should not be read as a system-wide speedup. CachyOS's documentation also says Intel 12th-generation and newer processors should be treated as x86-64-v3 rather than v4 because AVX-512 is disabled on those hybrid CPUs. My 13th-generation Intel laptop is one reason not to assume the highest optimization tier applies.</p>
+
+      <h2>Personal configs, not a product</h2>
+      <p>I never intended this setup to be a one-size-fits-all solution or something anyone should install wholesale. Hardware, display names, graphics drivers, package versions, and existing dotfiles differ; in particular, power switching and game-watcher behavior may need changes for another laptop. Some scripts are rough, and the repository may not receive updates.</p>
+      <p>That said, anyone is welcome to use it as a reference and build on the parts they like. I did something similar with <a href="https://github.com/HyDE-Project/HyDE" target="_blank" rel="noopener">HyDE</a> and <a href="https://github.com/dusklinux/dusky" target="_blank" rel="noopener">dusky Linux</a>: I looked at ideas I liked, cherry-picked inspiration, and shaped my own setup around them. Take what is useful, change what is not, and make it yours.</p>
+      <p>Browse the <a href="https://github.com/vuieee/desktop-setup" target="_blank" rel="noopener">desktop-setup repository</a> for the current files and full README. Read its terms and inspect the scripts before copying anything.</p>
+    </article>
+    <hr>
+    <p class="dir-foot">Static Site &mdash; Hosted by GitHub Pages</p>
+  </main>
+</div>
+<script src="../js/copy-code.js"></script>
+<script src="../js/overlay-scrollbar.js"></script>
+</body>
+</html>

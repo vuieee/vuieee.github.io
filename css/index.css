@@ -143,6 +143,6 @@ body.cv,body.publication-viewer{overflow:hidden}
 body.cv #wrapper,body.publication-viewer #wrapper{height:100vh;height:100dvh;min-height:0}
 body.cv #main,body.publication-viewer #main{min-height:0}
 body.publication-viewer .listing h1{font-size:1.55rem;line-height:1.3}
-.pdf-open{text-align:right;margin-bottom:.8rem;font-size:1.1rem}
-.pdf-frame{display:block;flex:1 1 auto;width:100%;min-height:0;border:2px solid var(--fg4);background:var(--bg_s);margin-bottom:1.2rem}
+.pdf-open{text-align:right;margin:.8rem 0;font-size:1.1rem}
+.pdf-frame{display:block;flex:1 1 auto;width:100%;min-height:0;border:2px solid var(--fg4);background:var(--bg_s);margin-bottom:0}
 .pdf-frame p{padding:1rem}
