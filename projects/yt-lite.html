@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YT Lite — Joshua Omamalin</title>
+<meta name="description" content="A lightweight YouTube userscript for skipping ads, curbing timer overhead, locking video quality, and cleaning up the feed.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../touch-icon.png">
+<link rel="stylesheet" href="../css/common.min.9ec15a660d997d0b6fd62d9c77e665c2abbf5c6bcadc1af17a2eb308a546ca8c.css">
+<link rel="stylesheet" href="../css/content.min.57d898a4ad93e80d72ac39ad82fda7fa57a2b0c03f6308028670a78f7bf733b8.css">
+<link rel="stylesheet" href="../css/index.css">
+</head>
+<body class="index">
+<div id="wrapper">
+  <main id="main" class="listing">
+    <header class="topbar">
+      <a class="slide brand" href="../">Joshua Omamalin</a>
+      <span class="line" aria-hidden="true"></span>
+      <nav aria-label="Sections"><a class="slide" href="../cv/">CV</a><a class="slide" href="../publications/">Publications</a><a class="slide" href="../articles/">Rants</a><a class="slide" href="../projects/" aria-current="page">Side Projects</a></nav>
+    </header>
+    <h1>YT LITE</h1>
+    <p class="dir-foot">Userscript</p>
+    <hr>
+    <article class="content">
+      <h2>A LEANER YOUTUBE USERSCRIPT</h2>
+      <p>YT Lite is a single-file personal userscript built to strip back YouTube bloat without needing a full browser extension, bundler, or external dependencies. It targets desktop and mobile YouTube (skipping live chat) and leaves out automatic update URLs so local tweaks never get overwritten.</p>
+      <p>Grab the script, full source, and install notes from <a href="https://github.com/vuieee/yt-lite" target="_blank" rel="noopener">github.com/vuieee/yt-lite</a>.</p>
+
+      <table>
+        <thead><tr><th>Module</th><th>What It Does</th><th>Controls</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Ad &amp; Popup Handling</td>
+            <td>Fast-forwards video ads at 16x speed, seeks near the end while hiding the frame, triggers skip buttons, and clears anti-adblock dialogs and interruption toasts.</td>
+            <td>Enabled via <code>adSkip</code> and <code>antiAdblock</code></td>
+          </tr>
+          <tr>
+            <td>Feed Cleanup</td>
+            <td>Hides sponsored cards, masthead promos, and ad slots, with optional filtering for Shorts, Playables, and News shelves.</td>
+            <td>Userscript menu toggles (persisted with <code>GM_setValue</code>)</td>
+          </tr>
+          <tr>
+            <td>CPU Tamer</td>
+            <td>Groups short 50&ndash;250 ms <code>setTimeout</code> and <code>setInterval</code> callbacks onto <code>requestAnimationFrame</code> while a tab is active, flushing immediately if hidden.</td>
+            <td><code>cpuTamer</code>, <code>timerMinMs</code>, <code>timerMaxMs</code></td>
+          </tr>
+          <tr>
+            <td>Quality Lock</td>
+            <td>Caps playback at your preferred ceiling (1080p by default) and steps down cleanly to the best available resolution on lower-res uploads.</td>
+            <td>Cycle presets (4K down to 480p or Auto) in the extension menu</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>INSTALLING &amp; TWEAKING</h2>
+      <p>Drop <code>yt-lite.user.js</code> from the <a href="https://github.com/vuieee/yt-lite" target="_blank" rel="noopener">GitHub repo</a> into Tampermonkey or Violentmonkey and reload YouTube. Most people only ever need the extension's dropdown menu to swap quality caps or toggle feed sections, though defaults can also be changed directly in the top <code>CONFIG</code> block:</p>
+      <pre><code>quality: GM_getValue('quality', 'hd720'),</code></pre>
+
+      <blockquote><p>Because YT Lite hooks into YouTube's live DOM and player API, site updates can break selectors or ad-skipping at any time. Timer batching can also shift timing-sensitive page behavior—flip <code>cpuTamer</code> to <code>false</code> if anything acts up.</p></blockquote>
+    </article>
+    <hr>
+    <p class="dir-foot" style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;"><span>Static Site &mdash; Hosted by GitHub Pages</span><a href="https://github.com/vuieee/yt-lite" target="_blank" rel="noopener">View repository</a></p>
+  </main>
+</div>
+<script src="../js/copy-code.js"></script>
+<script src="../js/overlay-scrollbar.js"></script>
+</body>
+</html>
